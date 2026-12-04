@@ -1,0 +1,55 @@
+Short: HD Installer for Unidentified Flying Sprites
+Author: DJ Mike (djmike@crystalmike.com)
+Version: 1.0
+Type: game/patch
+Requires: WHDLoad 19, 512k chip mem, 512k other mem, AGA
+
+This patch applies to "Unidentified Flying Sprites" © 2026 no9.
+
+Install the game from the original ADF (or copy to disk first).
+
+REQUIREMENTS
+
+- Original disk or compatible disk image
+- Slave requires WHDLoad 19+
+- Game requires 512k chip memory, 512k other memory and AGA
+  (+ approx 100k other memory for preload option)
+- An installed Kickstart 3.1 image (+512k of memory to load it).
+  It must be named "kick40068.A1200" and located in "Devs:Kickstarts/"
+  The image can be extracted from an Amiga using a tool such as GrabKick,
+  available from Aminet: util/misc/GrabKick
+  You must also have the file "kick40068.A1200.RTB" in the same directory,
+  available from Aminet: util/boot/skick346
+
+FEATURES
+
+- Game loads fully from HD
+- Quit game at any time (default key F10), including on 68000 machines
+- VBR accesses removed
+- Combined Color/New/Rom Icon included
+- Source code available: https://github.com/DJ-Mike-101/WHDL-Releases
+
+HISTORY
+
+Version 1.0 (2026-12-04)
+- Initial release
+
+WORDS FROM THE AUTHOR
+
+A quick install for this game by request.
+
+Enjoy! :-)
+
+--- DJ Mike (4th December 2026)
+
+         Bug report form, full WHDLoad package and other installs:
+                          http://www.whdload.de
+
+THIS PACKAGE COMES WITH ABSOLUTELY NO WARRANTY OF ANY KIND, EITHER EXPRESS
+OR IMPLIED, STATUTORY OR OTHERWISE. THE ENTIRE RISK AS TO USE, RESULTS AND
+PERFORMANCE OF THE PACKAGE IS ASSUMED BY YOU AND IF THE PACKAGE SHOULD PROVE
+TO BE DEFECTIVE, YOU ASSUME THE ENTIRE COST OF ALL NECESSARY SERVICING,
+REPAIR OR OTHER REMEDIATION.
+UNDER NO CIRCUMSTANCES, CAN THE AUTHOR BE HELD RESPONSIBLE FOR ANY DAMAGE
+CAUSED IN ANY USUAL, SPECIAL, OR ACCIDENTAL WAY, ALSO IF THE OWNER OR A
+THIRD PARTY HAS BEEN POINTED AT SUCH POSSIBILITIES OF DAMAGE.
