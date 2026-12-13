@@ -1,0 +1,173 @@
+THIS PACKAGE COMES WITH ABSOLUTELY NO WARRANTY OF ANY KIND, EITHER EXPRESS
+OR IMPLIED, STATUTORY OR OTHERWISE. THE ENTIRE RISK AS TO USE, RESULTS AND
+PERFORMANCE OF THE PACKAGE IS ASSUMED BY YOU AND IF THE PACKAGE SHOULD PROVE
+TO BE DEFECTIVE, YOU ASSUME THE ENTIRE COST OF ALL NECESSARY SERVICING,
+REPAIR OR OTHER REMEDIATION.
+UNDER NO CIRCUMSTANCES, CAN THE AUTHOR BE HELD RESPONSIBLE FOR ANY DAMAGE
+CAUSED IN ANY USUAL, SPECIAL, OR ACCIDENTAL WAY, ALSO IF THE OWNER OR A
+THIRD PARTY HAS BEEN POINTED AT SUCH POSSIBILITIES OF DAMAGE.
+
+This install applies to "Blastar" © 1993 Core Design
+
+This install requires WHDLoad and RawDIC to be in the path. Both can be
+found in the WHDLoad package.
+
+If upgrading from version 3.0 or earlier, you must reinstall the game.
+
+The installed program requires 512k chip memory and 512k other memory.
+It can be quit by pressing F9 (key can be changed with Tooltype "QuitKey=").
+
+If you have problems with this installation please try and get a newer
+version of this package from the WHDLoad WWW-Page. If that doesn't help try
+some Tooltypes like NOCACHE, NOAUTOVEC, NOVBRMOVE, NOMMU, PAL or NTSC. If
+that also fails, please inform the author via the Bug-Report-Form which
+can be accessed on the WHDLoad WWW-Page.
+
+         Bug report form, full WHDLoad package and other installs:
+                          http://www.whdload.de
+
+FEATURES
+
+- Game loads fully from HD
+- Quit game at any time (default key F9), including on 68000 machines
+- Game options saved to disk, and remembered when returning to title screen
+- Intro can be skipped with fire button at any time
+- Glitches in level scrolling fixed for fast machines
+- Access faults fixed (decrunching certain levels, weapon selection etc.)
+- Game code relocated to fast memory if available
+- Keyboard handler replaced for reliable key handling
+- Game bug fixed that trashed interrupts
+- Blitter waits improved
+- Music player access fault fixed
+- Broken sfx file fixed (included with install)
+- CPU-dependent (empty DBF) loops fixed
+- Trainers and in-game keys added (configure from splash screen)
+- Source code available: https://github.com/DJ-Mike-101/WHDL-Releases
+
+HISTORY
+
+Version 4.0 (13.12.26) done by DJ Mike:
+- Uses real files instead of disk images (requires reinstall)
+- Memory reduced to 512k+512k (bug fixed that needed extra expansion memory)
+- Intro can be skipped with fire button at any time
+- Intro decruncher relocated to fast memory
+- Sound effects setting is remembered on returning to title screen
+- Game options now saved to disk so it starts with them each time
+- Replaced keyboard handler (fixes bug with multiple key presses)
+- Quit key now works at all times
+- Fixed game bug that trashed interrupts
+- Fully fixed glitchy scrolling on emulators/fast setups
+  (Redraw expects to take >1 frame and breaks if it is too fast)
+- Broken sfx file fixed (thanks Hexaae for replacement audio)
+- Delay added after fading screen out - fixes brief gfx corruption
+- Many blitter waits replaced for better compatibility
+- Fixed cheat Help Screen glitching on fast setups and included source
+- Music player access fault fixed in intro
+- Missing terminator fixed in splash screen options
+
+Version 3.0 (01.05.21) done by StingRay:
+- patch completely rewritten
+- access faults fixed (decrunching certain levels, weapon selection etc.)
+- graphics problems on fast machines fixed (issue #3779)
+- delay for "Mission Objective" screens added
+- option handling improved (joystick type/mode and difficulty are not reset
+once game returns to the main menu, issue #4903)
+- decrunchers relocated to fast memory
+- new install script
+- lots of trainer options added 
+
+version 2.1 (10.12.17) done by StingRay:
+- writes to FMODE disabled
+- keyboard interrupt fixed
+- lots of Bplcon0 color bit fixes
+- blitter waits added
+- problem with in-game keys feature fixed (issue #886, issue #2112)
+- WHDLoad v17+ features used (config)
+
+version 2.0 (03.12.04) done by JOTD
+- fully rewrite of slave, readme & install in WHDLoad standards
+- keyboard fully fixed (not a piece of cake!)
+- fastmem enabled
+- access fault fixed in introduction
+- CUSTOM1=1 skips introduction (loads fast!!)
+- CUSTOM2=1 enables in-game cheat keys (otherwise disabled)
+- source code included
+
+version 1.2 (2002) done by JOTD:
+- initial WHDLoad release
+- Original in-game keys activated (levelskip, weapons)
+- Keyboard fixed
+- WHDLoad: quitkey quits the game (only during game)
+- Removes copy-protection check
+- Nice icons, by Frank, and exoticons
+
+version 1.x (1997) done by JOTD:
+- initial JST release (removes copylock and that's all)
+
+Notes about version 4.0:
+
+Thanks to Hexaae for the various bug reports about this install!
+
+I rewrote the scrolling fix because it still didn't quite address the issue
+on the fastest setups. It also caused sound bugs due to adding a delay in
+the vblank interrupt. Now the fix is in the game logic code, which is
+expected to take slightly more than 1 frame to redraw the screen. If it
+goes any faster it breaks some assumptions by the interrupt code, which is
+why the glitching happens in the first place. This took quite a bit of time
+to investigate because this game's redraw code is quite gnarly!
+
+As requested, the sound effects option is remembered on returning to the
+title screen, and all options are now preserved to disk as it's kind of a
+faff having to change them all back each time you play.
+
+The keyboard handling seems to have been the bane of this patch looking back
+over its history. I've resorted to tearing out the game's handler and adding
+a proper ports interrupt. This was mostly straightforward, but the game had
+a hidden bug which caused the ports interrupt address to get trashed and
+caused me much head scratching! Once I sussed that out, it worked just fine.
+
+The source code for StingRay's cheat "Help Screen" had to be restored from
+one of his other patches, but it appears the same code was used in all the
+patches that had this feature. I fixed a bug with this at the same time so
+it no longer glitches on fast machines.
+
+Enjoy!
+
+--- DJ Mike (13th December 2026)
+
+Some notes about this new 3.0 version of the Blastar patch:
+
+It has been completely rewritten and fixes several problems. On fast
+machines, the scrolling in the game wasn't smooth, this has been fixed now.
+The fix is only required for fast machines, if you play on a slow 68000
+machine, use the option to disable the graphics fix as otherwise the game
+will slow down.
+There also were a few access faults, in 2 levels the ProPack decruncher
+accessed memory outside the 512k boundary, I have adapted the code to
+avoid this. In the weapon selection menu (shop) there was another access
+fault when selecting available weapons with joytick up/down, this was
+caused by a wrong branch instruction after checking if end of the menu
+was reached and has been fixed too.
+
+To be able to read the text in the mission objective screen, a delay has
+been added. Originally these screens are shown while the game loads and
+decrunches data which means these were only visible for a short time
+when loading from HD on a fast machine. You can exit the mission objective
+screens by pressing fire, this will only work after decrunching has
+been finished. If you don't press fire, the screen will be shown for
+5 seconds.
+
+The option handling has been improved as well, originally the settings
+for the joystick type/mode and difficulty were reset to defaults when
+returning to the main menu after playing a game. In this patch, the settings
+for the joystick type/mode and difficulty are properly restored when
+returning to the main menu. 
+
+A lot of trainer options have been added as well, to see the available
+in-game keys press "Help" during game.
+
+Creating this update was quite a bit of work, I do hope the game works
+properly now.
+
+StingRay in May 2021.
+
