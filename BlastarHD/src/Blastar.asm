@@ -594,9 +594,9 @@ PLGAME		PL_START
 ; when it needs to adjust camera positioning for front buffer.
 ; On an A500 the level redraw is always long enough that it achieves the expected rate.
 ; On fast machines the redraw finishes a frame early, and the interrupt goes wrong.
-; The simplest fix is to always delay after redraw this until the Copper interrupt has
+; The simplest fix is to always delay after redraw, until the Copper interrupt has
 ; counted up to redraw rate - field ($30aa,a5).b.
-; Unfortunately it is not sufficient to wait add the point the buffers are swapped, because
+; Unfortunately it is not sufficient to wait at the point the buffers are swapped, because
 ; the early finish of level redraw ALSO affects drawing objects in the rest of the logic!
 ; Therefore the wait is added mid-logic, after the redraw of the level but before objects.
 ; We simply test if interrupt frame count == 0, because this ticks up as long as the logic
